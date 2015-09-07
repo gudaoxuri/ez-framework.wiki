@@ -1,4 +1,4 @@
-构建基础项目
+Building a basic project
 ===
 
 1. Step 1 : Create a scala based project,this demo use maven building.The project structure like:
