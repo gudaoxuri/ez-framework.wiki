@@ -20,7 +20,7 @@ Building a basic project
 
         <properties>
             <mainClass>Startup</mainClass>
-            <ez-framework.version>1.0.0-SNAPSHOT</ez-framework.version>
+            <ez-framework.version>1.0.0</ez-framework.version>
         </properties>
 
         <dependencies>
@@ -30,25 +30,6 @@ Building a basic project
                 <version>${ez-framework.version}</version>
             </dependency>
         </dependencies>
-
-        <repositories>
-            <repository>
-                <id>staging</id>
-                <url>https://oss.sonatype.org/content/groups/staging/</url>
-                <snapshots>
-                    <enabled>true</enabled>
-                    <updatePolicy>always</updatePolicy>
-                </snapshots>
-            </repository>
-            <repository>
-                <id>offical</id>
-                <name>Maven Official Repository</name>
-                <url>http://repo1.maven.org/maven2</url>
-                <snapshots>
-                    <enabled>false</enabled>
-                </snapshots>
-            </repository>
-        </repositories>
 1. Step 3 : Create startup file to scala(2) use name like `Startup.scala` :
 
          import com.ecfront.ez.framework.EZStartup
