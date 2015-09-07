@@ -128,4 +128,4 @@ Create PRC custom service to `com.project.service`,like this:
 * 客户端-前置执行方法 : `RPC.client.setPreExecuteInterceptor(method,uri,inject => Resp[clientInterceptInfo])` ，仅当返回code="200"时才会往下执行，反之直接返回结果
 * 客户端-后置执行方法 :  `RPC.client.setPostExecuteInterceptor(method,uri => Unit )` ，在主体方法执行完成后执行
 
-### 见测试代码（src.test.scala.com.ecfront.ez.framework.rpc）
+### 示例见测试代码（src.test.scala.com.ecfront.ez.framework.rpc）
