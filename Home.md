@@ -36,6 +36,8 @@ EZ-Framework
 
 [[脚手架服务|use-scaffold-service]]
 
+[[RBAC认证服务|use-rbac-service]]
+
 [[存储服务|use-storage-service]]
 
 [[常用分布式服务|common-distributed-service]]
