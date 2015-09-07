@@ -9,59 +9,59 @@ RPC Service support 3 channels : HTTP、WebSocket、Cluster Event Bus， it can 
 
 Configuration by `config.json`:
 
-        {
-           //Support 2 services by default.
-          "servers":{
-             //Http service
-            "publicServer": {
-              "host": "0.0.0.0",
-              "port": 8080,
-              //Upload file base path
-              "resourcePath":"c:/tmp/",
-              //RPC service scan base path , if servicePath is com.project.service means system will scan com.project.service sub pacakge and filter has RPC annotation class
-              "servicePath":"com.project.service",
-              //public url prefix , don't need authentication
-              "publicUriPrefix":"/public/",
-              //if true , system will open RBAC service (Note: it will create some db tables)
-              "authManage":true
-            },
-            //EventBus service,use cluster
-            "clusterServer": {
-              "host": "127.0.0.1",
-              //some as publicServer.servicePath
-              "servicePath":"com.project.service"
-            }
-          }
+    {
+       //Support 2 services by default.
+      "servers":{
+         //Http service
+        "publicServer": {
+          "host": "0.0.0.0",
+          "port": 8080,
+          //Upload file base path
+          "resourcePath":"c:/tmp/",
+          //RPC service scan base path , if servicePath is com.project.service means system will scan com.project.service sub pacakge and filter has RPC annotation class
+          "servicePath":"com.project.service",
+          //public url prefix , don't need authentication
+          "publicUriPrefix":"/public/",
+          //if true , system will open RBAC service (Note: it will create some db tables)
+          "authManage":true
+        },
+        //EventBus service,use cluster
+        "clusterServer": {
+          "host": "127.0.0.1",
+          //some as publicServer.servicePath
+          "servicePath":"com.project.service"
         }
+      }
+    }
 Create PRC custom service to `com.project.service`,like this:
 
-        //All RPC serivce must use @RPC annotation，it must assign base url
-        @RPC("/a/b/c/")
-        //Assign least one channel，Optional @HTTP @WEB_SOCKETS @EVENT_BUS
-        @HTTP
-        object DemoService{
+    //All RPC serivce must use @RPC annotation，it must assign base url
+    @RPC("/a/b/c/")
+    //Assign least one channel，Optional @HTTP @WEB_SOCKETS @EVENT_BUS
+    @HTTP
+    object DemoService{
 
-          @POST("")
-          def save(parameter: Map[String, String], body: Some_Object, req: Option[Req]): Resp[String] = {
-          }
+      @POST("")
+      def save(parameter: Map[String, String], body: Some_Object, req: Option[Req]): Resp[String] = {
+      }
 
-          @PUT(":id/")
-          def update(parameter: Map[String, String], body: Some_Object, req: Option[Req]): Resp[String] = {
-          }
+      @PUT(":id/")
+      def update(parameter: Map[String, String], body: Some_Object, req: Option[Req]): Resp[String] = {
+      }
 
-          @DELETE(":id/")
-          def delete(parameter: Map[String, String], req: Option[Req]): Resp[String] = {
-          }
+      @DELETE(":id/")
+      def delete(parameter: Map[String, String], req: Option[Req]): Resp[String] = {
+      }
 
-          @GET(":id/")
-          def get(parameter: Map[String, String], req: Option[Req]): Resp[Some_Object] = {
-          }
+      @GET(":id/")
+      def get(parameter: Map[String, String], req: Option[Req]): Resp[Some_Object] = {
+      }
 
-          @GET("page/:number/:size/")
-          def page(parameter: Map[String, String], req: Option[Req]): Resp[PageModel[Some_Object]] = {
-          }
+      @GET("page/:number/:size/")
+      def page(parameter: Map[String, String], req: Option[Req]): Resp[PageModel[Some_Object]] = {
+      }
 
-        }
+    }
 
 注解与方法形参要求：
 
@@ -128,4 +128,4 @@ Create PRC custom service to `com.project.service`,like this:
 * 客户端-前置执行方法 : `RPC.client.setPreExecuteInterceptor(method,uri,inject => Resp[clientInterceptInfo])` ，仅当返回code="200"时才会往下执行，反之直接返回结果
 * 客户端-后置执行方法 :  `RPC.client.setPostExecuteInterceptor(method,uri => Unit )` ，在主体方法执行完成后执行
 
-# 见测试代码（src.test.scala.com.ecfront.ez.framework.rpc）
+### 见测试代码（src.test.scala.com.ecfront.ez.framework.rpc）
