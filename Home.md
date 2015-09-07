@@ -30,6 +30,8 @@ EZ-Framework
 
 [[构建基础项目|buiding-basic-project]]
 
+[[Maven pm.xml说明|pom-instruction]]
+
 [[RPC服务|use-rpc-service]]
 
 [[脚手架服务|use-scaffold-service]]
