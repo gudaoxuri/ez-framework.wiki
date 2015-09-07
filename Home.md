@@ -28,7 +28,7 @@ EZ-Framework
 
 ## 使用示例
 
-[[构建基础项目|buiding-basic-project]]
+[[构建基础项目|building-basic-project]]
 
 [[Maven pom.xml说明|pom-instruction]]
 
