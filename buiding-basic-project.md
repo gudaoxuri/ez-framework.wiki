@@ -86,7 +86,7 @@
           @Text
           @BeanProperty var body: String = _
         }
-1. Step 6 : Create `serivce` package and create a service use name like `BlogService.scala`:
+1. Step 7 : Create `serivce` package and create a service use name like `BlogService.scala`:
 
         @RPC("/blog/")
         @HTTP
@@ -100,7 +100,7 @@
             _getById(parameter("id"), req)
           }
         }
-1. Step 7 : Start by IDE or package jar(maven:package) than use `java -jar ...` when console print `EZ-Framework started.` means successful.
-1. Step 8 : You can POST a blog (json format) to `http://127.0.0.1:8080/blog/` it will return the blog saved ID,than visit to `http://127.0.0.1:8080/blog/<ID>/` and fetch saved blog content.
+1. Step 8 : Start by IDE or package jar(maven:package) than use `java -jar ...` when console print `EZ-Framework started.` means successful.
+1. Step 9 : You can POST a blog (json format) to `http://127.0.0.1:8080/blog/` it will return the blog saved ID,than visit to `http://127.0.0.1:8080/blog/<ID>/` and fetch saved blog content.
 
 ## Enjoy!
